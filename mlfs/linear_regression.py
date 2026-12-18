@@ -12,6 +12,14 @@ def fit_ols(X, y):
 def predict(x, theta):
     return add_bias(x) @ theta
 
-X = np.array([[1.0], [2.0], [3.0]])
-y = 3 * X[:, 0] + 2
-print(fit_ols(X, y))  # має бути ≈ [2., 3.]
+def fit_gd(X, y, lr, n_iters) -> tuple:
+    losses = []
+    xb = add_bias(X)
+    theta = np.zeros(xb.shape[1])
+    for _ in range(n_iters):
+        grad = 2/xb.shape[0] *(xb.T@xb@theta - xb.T@y)
+        theta = theta - lr * grad
+        r = xb@theta-y
+        j = 1/xb.shape[0]*(r.T@r)
+        losses.append(j)
+    return theta, losses

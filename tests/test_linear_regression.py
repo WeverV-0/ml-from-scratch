@@ -1,7 +1,6 @@
-import random
 
 import numpy as np
-from mlfs.linear_regression import fit_ols, predict, add_bias
+from mlfs.linear_regression import fit_ols, add_bias
 
 np.random.seed(37)
 
@@ -20,7 +19,3 @@ def test_fit_ols_matches_numpy_lstsq():
     theta_ref = np.linalg.lstsq(add_bias(x), y, rcond=None)[0]
     assert np.allclose(theta_ref, theta)
 
-
-def test_predict_shape():
-    x = np.random.randn(100, 3)
-    theta = np.array([2.0, 3.0, 4.0, 6.0])
